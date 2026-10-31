@@ -40,7 +40,7 @@ Les services, descriptions et champs viennent de HA. Un nouvel appareil commence
 avec `restrict_services: true` et `allowed_services: []` : **aucune commande de
 service sélectionnée**. La création invite à les choisir ; le choix reste
 modifiable dans **Appareils**. Une liste `allowed_services` non vide limite les
-actions à cette liste. Les anciennes listes vides ou absentes sans le drapeau
+actions à cette liste. Les listes vides ou absentes sans le drapeau
 `restrict_services` restent sans restriction. Les scènes sont distinctes de ce
 filtre. Les champs incompatibles et services demandant du texte ou un objet brut
 sont masqués. Les presets viennent des attributs de l’entité, sans modes de marque
@@ -93,9 +93,9 @@ peuvent pas servir de source pour éviter les boucles. Aucun changement par date
 n’est implicite : une automatisation externe peut changer la source.
 
 Le `select` de profil HA reste disponible en sélection manuelle via
-`select.select_option`. L’ancien interrupteur global Vacances est devenu une
-commande distincte **Suspension de tous les programmes**, avec identité conservée.
-Voir la [référence des modes](Modes-et-saisons) et les
+`select.select_option`. L’interrupteur global **Suspension de tous les programmes** est une
+commande distincte.
+Voir la [référence des modes](Modes) et les
 [exemples d’actions natives](Actions-generiques).
 
 ## Entités et services HA
@@ -107,7 +107,7 @@ un identifiant anglais généré sur une autre installation.
 | Entité | Comportement |
 |---|---|
 | Interrupteur de programme | Active ou suspend. Attributs : `program_id`, profil actif, plages en cours et prochaines actions. |
-| Interrupteur global | Suspend les programmes et applique une fois les défauts éligibles. L’ancien identifiant Vacances reste stable. |
+| Interrupteur global | Suspend les programmes et applique une fois les défauts éligibles. |
 | Sélecteur de profil | Choisit le mode actif par son nom exact en sélection manuelle. |
 
 ```yaml
@@ -165,7 +165,7 @@ Programmes et réglages sont des données de l’intégration, pas du YAML de ca
 Fichiers HA : `.storage/weekly_planner`, `.storage/weekly_planner.runtime` et
 `.storage/weekly_planner.journal`. Sauvegarder la configuration HA, y compris
 `.storage`, avant une mise à jour Python ou une récupération. Ne pas modifier ces
-fichiers à chaud. Les migrations conservent une copie antérieure ; une corruption
+fichiers à chaud. Une copie des fichiers précédents est conservée ; une corruption
 ne doit pas remplacer silencieusement les données par une configuration vide.
 
 La carte suit `weekly_planner/subscribe`. `card_version` identifie le bundle ; une

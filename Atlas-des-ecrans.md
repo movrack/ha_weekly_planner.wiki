@@ -2,7 +2,7 @@
 
 [Lire le guide pas à pas](Guide-utilisateur)
 
-Les captures S01 à S36 de Weekly Planner datent de la version **0.10.0**. Cinq ont été refaites avec la **0.21.0** le 31 octobre 2026 : S01, S15 (clair et sombre), S24 et S40, ainsi que S41. Les autres montrent d’anciens libellés ; le guide décrit les choix actuels ont été réalisées le 29 octobre 2026,
+Les captures de Weekly Planner ont été réalisées le 29 octobre 2026,
 avec des programmes et appareils de démonstration du salon. Les écrans utilisent
 les vrais composants de l’application ; leurs données sont préparées pour
 expliquer les fonctions. Les vues d’historique, de profil et d’options sont celles
@@ -19,7 +19,7 @@ Les captures principales sont prises sur un téléphone de **360 × 780 pixels C
 en thème clair, sauf la fenêtre agrandie sur ordinateur. Cliquer sur une miniature
 permet d’ouvrir l’image complète. Les écrans longs disposent de captures de suite.
 
-## Parcours — captures de la version 0.16.2
+## Création, pièce, filtres et graphique
 
 S37 à S45 ont été capturés le 29 octobre 2026 à 360 × 780 pixels CSS, sur
 l’instance locale, avec les vrais composants et des données préparées en mémoire.
@@ -47,13 +47,13 @@ Associer chaque état à un mode. Ici, Présence activée correspond à Maison e
 
 ### S40 — Zone du programme
 
-Capture 0.21.0. Définir la pièce dans Général (« Pièce du programme ») puis Appliquer au programme. Elle ne vient pas automatiquement des pièces des appareils.
+Définir la pièce dans Général (« Pièce du programme ») puis Appliquer au programme. Elle ne vient pas automatiquement des pièces des appareils.
 
 ![Zone du programme](images/guide/s40-program-area.png)
 
 ### S41 — Filtres et présentation
 
-Capture 0.21.0. Choisir la pièce, les programmes à afficher et la présentation de la journée. Les interrupteurs « Bouton Graphique sous chaque appareil » et « Graphique ouvert d’office » règlent le graphique.
+Choisir la pièce, les programmes à afficher et la présentation de la journée. Les interrupteurs « Bouton Graphique sous chaque appareil » et « Graphique ouvert d’office » règlent le graphique.
 
 ![Filtres et présentation](images/guide/s41-card-filter.png)
 
@@ -81,13 +81,11 @@ Fragment du graphique pour une journée future sans horaires. Les messages disti
 
 ![Graphique sans données](images/guide/s45-chart-empty.png)
 
-## Archives illustrées — version 0.10.0
-
-Pour la création, les modes et les filtres, suivre les captures actuelles ci-dessus.
+## Autres écrans
 
 ## S01 — Vue d’ensemble
 
-Les programmes du salon montrent leur état, leur prochaine action, leur interrupteur et la barre du jour ; le bouton **Graphique du jour** est ouvert sous la lampe (0.21.0).
+Les programmes du salon montrent leur état, leur prochaine action, leur interrupteur et la barre du jour ; le bouton **Graphique du jour** est ouvert sous la lampe.
 
 ![S01 — Vue d’ensemble](images/guide/s01-overview.png)
 
@@ -175,7 +173,7 @@ Ce choix définit l’action par défaut de l’appareil. Ne rien changer signif
 
 ## S15 — Graphique du jour
 
-Capture 0.21.0 : le bouton **Graphique du jour** ouvre le graphique sous l’appareil, avec sa légende (Programme, Actif). Le graphique rapproche les actions prévues et l’historique disponible.
+Le bouton **Graphique du jour** ouvre le graphique sous l’appareil, avec sa légende (Programme, Actif). Le graphique rapproche les actions prévues et l’historique disponible.
 
 ![S15 — Graphique du jour](images/guide/s15-chart.png)
 
@@ -233,7 +231,7 @@ Suite de l’écran :
 
 ## S24 — Affichage : liste filtrée
 
-Capture 0.21.0 : choix de la pièce, présentation de la journée et réglages du graphique pour « Plusieurs appareils ».
+Choix de la pièce, présentation de la journée et réglages du graphique pour « Plusieurs appareils ».
 
 ![S24 — Affichage : liste filtrée](images/guide/s24-card-filter-settings.png)
 
@@ -273,23 +271,23 @@ La liste limite les services proposés pour cet appareil. Toutes signifie que le
 
 ![S30 — Actions proposées par appareil](images/guide/s30-device-actions.png)
 
-## S31 — Gérer les saisons
+## S31 — Gérer les modes
 
-La saison active et la saison à gérer sont distinguées. Ajouter, renommer, copier et supprimer modifient le brouillon.
+Le mode actif et le mode à gérer sont distingués. Ajouter, renommer, copier et supprimer modifient le brouillon.
 
-![S31 — Gérer les saisons](images/guide/s31-season-management.png)
+![S31 — Gérer les modes](images/guide/s31-season-management.png)
 
-## S32 — Nom de saison en cours
+## S32 — Nom de mode en cours
 
-Le nom est enregistré avec Appliquer au programme. Le bouton de changement de saison active reste indisponible tant que les changements de saison ne sont pas appliqués.
+Le nom est enregistré avec Appliquer au programme. Le bouton de changement de mode actif reste indisponible tant que les changements de mode ne sont pas appliqués.
 
-![S32 — Nom de saison en cours](images/guide/s32-season-name-draft.png)
+![S32 — Nom de mode en cours](images/guide/s32-season-name-draft.png)
 
-## S33 — Changer la saison active
+## S33 — Changer le mode actif
 
 Le bouton ouvre le véritable sélecteur de profil Home Assistant du programme, trouvé dans le registre des entités.
 
-![S33 — Changer la saison active](images/guide/s33-active-season-ha.png)
+![S33 — Changer le mode actif](images/guide/s33-active-season-ha.png)
 
 ## S34 — Confirmation
 
@@ -305,7 +303,7 @@ Ces options Home Assistant concernent l’intégration entière : droits d’éd
 
 ## S36 — Une seule intégration suffit
 
-Home Assistant refuse une seconde configuration de Weekly Planner. Pour ajouter un programme, utiliser Réglages des programmes dans la carte ; il n’est pas nécessaire d’ajouter une autre intégration. Cette capture est prise sur l’instance de test déjà configurée, sans retirer l’intégration pour simuler une première installation.
+Home Assistant refuse une seconde configuration de Weekly Planner. Pour ajouter un programme, utiliser Réglages des programmes dans la carte ; il n’est pas nécessaire d’ajouter une autre intégration. Cette capture est prise sur l’instance de test déjà configurée, sans supprimer l’intégration pour simuler une première installation.
 
 ![S36 — Une seule intégration suffit](images/guide/s36-single-instance.png)
 
@@ -325,9 +323,9 @@ Ces états complètent les mêmes écrans sans ajouter une nouvelle façon de pr
 
 ![Formulaire d’horaire en thème sombre](images/guide/s08-dark.png)
 
-### Graphique en thème sombre (0.21.0)
+### Graphique en thème sombre
 
-![Graphique en thème sombre (0.21.0)](images/guide/s15-dark.png)
+![Graphique en thème sombre](images/guide/s15-dark.png)
 
 ### Carte sans programme
 
@@ -353,8 +351,8 @@ Ces états complètent les mêmes écrans sans ajouter une nouvelle façon de pr
 
 ![Validation d’un nouveau programme incomplet](images/guide/s27-validation.png)
 
-### Validation d’un nom de saison
+### Validation d’un nom de mode
 
-![Validation d’un nom de saison](images/guide/s32-validation.png)
+![Validation d’un nom de mode](images/guide/s32-validation.png)
 
 [Guide utilisateur](Guide-utilisateur) · [Accueil](Home)

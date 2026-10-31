@@ -10,7 +10,7 @@ Dans les réglages d’un programme, **Appareils → Actions proposées** sélec
 pour chaque appareil. Un nouvel appareil démarre avec `restrict_services: true` et
 `allowed_services: []` : aucune commande n’est cochée. À la création, l’interface invite à choisir
 les commandes (avec les descriptions de HA) ; on peut aussi les choisir plus tard dans Appareils.
-Une liste `allowed_services` non vide limite l’appareil à ces services. Les anciennes listes vides
+Une liste `allowed_services` non vide limite l’appareil à ces services. Les listes vides
 ou absentes, sans `restrict_services`, restent sans restriction. Les scènes sont à part de ce filtre.
 Une action configurée est conservée pour l’édition si les métadonnées disparaissent ; cela ne rend pas
 exécutable un service devenu indisponible.
@@ -81,4 +81,4 @@ Les contrôles automatisés couvrent la découverte des métadonnées, les domai
 de services, les cibles explicites et les sources dynamiques. Ces exemples ne prétendent pas à un essai
 physique d’un thermostat ou d’un volet précis. Remplacer les identifiants d’exemple par les vrais.
 
-[Accueil](Home) · [Intégrateurs](Integrateurs) · [Modes](Modes-et-saisons)
+[Accueil](Home) · [Intégrateurs](Integrateurs) · [Modes](Modes)

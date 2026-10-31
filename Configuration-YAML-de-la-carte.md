@@ -41,7 +41,6 @@ filter:
 | `schedule_view` | `bars` par défaut, `list`, `radial` pour 24 h, ou `radial_12h` pour deux cercles de 12 h. Disponibles pour un programme ou une liste filtrée. |
 | `show_chart` | Booléen, `true` par défaut. Actif : un bouton **Graphique du jour** sous chaque appareil sur la carte, et le graphique dans la fenêtre des horaires. Éteint : ni bouton ni graphique nulle part sur cette carte. Dans l’éditeur : « Bouton Graphique sous chaque appareil ». |
 | `chart_collapsed` | Booléen, `true` par défaut : le graphique sous chaque appareil démarre fermé (`false` : ouvert). N’a d’effet que si `show_chart` est actif. Dans l’éditeur : l’interrupteur « Graphique ouvert d’office » (l’inverse). Un choix fait avec le bouton du graphique est mémorisé par navigateur, par carte et par appareil, et prime ensuite. |
-| `show_week`, `show_advanced` | Obsolètes, acceptés et ignorés. |
 
 **Référence YAML.** Toutes les options de l’éditeur visuel se règlent aussi dans l’éditeur de code YAML,
 avec le même effet ; passer de l’un à l’autre conserve toutes les clés (même inconnues). Types : `title`,
@@ -50,7 +49,7 @@ vaut une liste d’un élément) ; `schedule_view` = `bars`, `list`, `radial` ou
 `chart_collapsed` = booléens. Une valeur du mauvais type est ignorée et la valeur par défaut s’applique ;
 une configuration qui n’est pas un mapping YAML affiche une carte d’erreur explicite. Dans l’éditeur
 visuel, les interrupteurs de type et de programme écrivent `filter.programs` (et ne font qu’élargir, ou
-retirer pour un type vide, `filter.types`) : une configuration YAML avec seulement `filter.types` continue
+enlever pour un type vide, `filter.types`) : une configuration YAML avec seulement `filter.types` continue
 de fonctionner. Une liste `filter.programs` écrite par l’éditeur n’ajoute pas automatiquement les futurs
 programmes ; utiliser **Tous les programmes** (ou omettre `filter.programs`) pour cela.
 
@@ -86,8 +85,7 @@ Les cadrans partagent les couleurs, repères horaires et marqueurs solaires des
 barres. Le double cadran affiche minuit–midi à l’intérieur et midi–minuit à
 l’extérieur. Toucher un cadran ouvre les horaires ; ses arcs ne se déplacent pas.
 En liste compacte, toucher une ligne déplie sa barre. La semaine se déplie à la
-demande ; les anciens champs `show_week` et `show_advanced` ne pilotent plus
-l’affichage. Toucher le titre d’une modale agrandit sa largeur sur ordinateur ;
+demande. Toucher le titre d’une modale agrandit sa largeur sur ordinateur ;
 sur téléphone elle occupe déjà l’écran.
 
 

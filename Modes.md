@@ -1,12 +1,11 @@
 # Modes de programme
 
-Weekly Planner appelle **modes** les anciennes saisons. Chaque mode est une semaine d’horaires
+Weekly Planner organise les horaires en **modes**. Chaque mode est une semaine d’horaires
 indépendante : Maison, Dehors, Vacances, Hiver ou tout nom choisi. Vacances est un mode ordinaire.
 Un nom n’attribue ni date ni comportement automatique. Un seul mode est actif par programme.
 
-Les données stockées (`profiles`, identifiants de profil) et les identités des entités HA restent
-compatibles avec les configurations existantes ; changer le vocabulaire affiché ne renomme aucun
-identifiant d’entité.
+Les données stockées (`profiles`, identifiants de profil) et les identités des entités HA sont
+stables ; renommer un mode ne renomme aucun identifiant d’entité.
 
 ## Réglages partagés et horaires indépendants
 
@@ -38,7 +37,7 @@ annuler l’éditeur de la carte ne les annule pas.
 Sous **Choisir le mode** :
 
 - **Manuellement** : **Mode actif — change tout de suite** change le mode en cours sans Appliquer.
-  Annuler le brouillon ne rétablit pas l’ancien mode actif.
+  Annuler le brouillon ne rétablit pas le mode actif précédent.
 - **Depuis une entité** : choisir une entité HA existante et associer ses états bruts aux modes du
   programme (par exemple l’état Vacances d’un sélecteur de la maison au mode Vacances), puis appliquer.
 
@@ -60,8 +59,7 @@ rejouées. L’activation n’active pas un programme désactivé et ne contourn
 Pour un appareil partagé, la priorité habituelle s’applique : le plus petit numéro l’emporte parmi les
 programmes éligibles ; les modes n’ajoutent aucune priorité.
 
-**Tous les programmes en pause** est un contrôle global distinct, autrefois nommé Vacances. Son identité
-stockée est conservée. Il suspend les programmes et ne signifie ni « activer le mode Vacances » ni
+**Suspension de tous les programmes** est un contrôle global distinct. Il suspend les programmes et ne signifie ni « activer le mode Vacances » ni
 « éteindre tous les appareils ».
 
 [Accueil](Home) · [Guide utilisateur](Guide-utilisateur) · [Actions génériques](Actions-generiques)
