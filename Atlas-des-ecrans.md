@@ -91,7 +91,7 @@ Les programmes du salon montrent leur état, leur prochaine action, leur interru
 
 ## S02 — Un seul programme
 
-Une carte fixée sur le chauffage du salon donne accès à ses horaires sans ouvrir la bibliothèque globale des réglages.
+Une carte fixée sur le chauffage du salon donne accès à ses horaires sans passer par une liste de tous les réglages ; les réglages se modifient dans la fenêtre des horaires.
 
 ![S02 — Un seul programme](images/guide/s02-one-program.png)
 
@@ -137,7 +137,7 @@ Suite de l’écran :
 
 ## S09 — Utiliser le soleil
 
-Les choix Lever et Coucher remplacent l’heure fixe par un événement solaire. Les boutons − et + changent son décalage.
+Les choix Lever et Coucher remplacent l’heure fixe par un événement solaire. Les boutons − et + changent son décalage. Les champs facultatifs **Au plus tôt à** et **Au plus tard à** empêchent l’heure de sortir d’une plage ; une phrase dessous donne l’heure réelle (« coucher du soleil + 30 min, mais pas avant 18:00 ni après 19:00 ») et le résultat d’aujourd’hui.
 
 ![S09 — Utiliser le soleil](images/guide/s09-solar-slot.png)
 
@@ -155,7 +155,7 @@ Le formulaire intégré définit le nom, la couleur et l’action. L’enregistr
 
 ## S12 — Modifier un réglage partagé
 
-Le crayon ouvre le réglage sélectionné. La mention Partagé indique qu’une modification peut concerner d’autres programmes.
+Le crayon ouvre le réglage sélectionné. La mention Partagé indique qu’une modification peut concerner d’autres programmes. La corbeille voisine supprime le réglage pour tous les appareils après confirmation ; elle est refusée, avec les noms des programmes concernés, tant que le réglage sert.
 
 ![S12 — Modifier un réglage partagé](images/guide/s12-edit-shared-label.png)
 
@@ -173,7 +173,7 @@ Ce choix définit l’action par défaut de l’appareil. Ne rien changer signif
 
 ## S15 — Graphique du jour
 
-Le bouton **Graphique du jour** ouvre le graphique sous l’appareil, avec sa légende (Programme, Actif). Le graphique rapproche les actions prévues et l’historique disponible.
+Le bouton **Graphique du jour** ouvre le graphique sous l’appareil, avec sa légende (Programme, En marche ou ouvert). Le graphique rapproche les actions prévues et l’historique disponible ; une bande colorée marque les moments où l’appareil était en marche (ou le volet ouvert).
 
 ![S15 — Graphique du jour](images/guide/s15-chart.png)
 
@@ -212,22 +212,6 @@ Les aperçus Avant et Après montrent le résultat. Chaque jour en conflit peut 
 Après l’enregistrement au relâcher, le bandeau Modifié · Annuler permet de revenir brièvement en arrière.
 
 ![S21 — Annuler une modification de barre](images/guide/s21-bar-undo.png)
-
-## S22 — Bibliothèque des réglages
-
-L’écran global liste les réglages, leurs actions et leur utilisation. Il s’ouvre depuis une carte avec plusieurs programmes.
-
-![S22 — Bibliothèque des réglages](images/guide/s22-label-library.png)
-
-## S23 — Modifier dans la bibliothèque
-
-Nom, couleur et action se règlent dans une seule fiche. La suite de la capture montre les commandes inférieures.
-
-![S23 — Modifier dans la bibliothèque](images/guide/s23-label-library-edit.png)
-
-Suite de l’écran :
-
-![S23 — suite](images/guide/s23-label-library-edit-suite.png)
 
 ## S24 — Affichage : liste filtrée
 
@@ -342,10 +326,6 @@ Ces états complètent les mêmes écrans sans ajouter une nouvelle façon de pr
 ### Horaires en lecture seule
 
 ![Horaires en lecture seule](images/guide/s06-read-only.png)
-
-### Suppression refusée d’un réglage utilisé
-
-![Suppression refusée d’un réglage utilisé](images/guide/s23-label-in-use.png)
 
 ### Validation d’un nouveau programme incomplet
 

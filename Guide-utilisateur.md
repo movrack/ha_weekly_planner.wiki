@@ -1,7 +1,7 @@
 # Weekly Planner — mes horaires, simplement
 
-Les captures montrent une maison de démonstration,
-sans commande d’un appareil réel. Voir aussi les [captures S37 à S45](Atlas-des-ecrans).
+Les captures montrent une maison de démonstration, sans commande d’un
+appareil réel. Voir aussi les [captures S37 à S45](Atlas-des-ecrans).
 
 Un **programme** réunit les appareils et leurs horaires. Un **réglage** donne
 un nom à ce qu’ils doivent faire : par exemple **Confort = 20 °C**.
@@ -112,7 +112,11 @@ mention **Partagé** signale une utilisation dans un autre programme.
 
 Pour une exception, **Valeur pour cet appareil** permet un autre réglage pour
 cet appareil seulement : [S13](Atlas-des-ecrans). **Revenir à la valeur commune**
-enlève cette exception. Un réglage utilisé ne peut pas être supprimé.
+enlève cette exception.
+
+Pour supprimer un réglage, le choisir puis toucher la corbeille à côté du crayon. Une phrase demande
+confirmation : **la suppression vaut pour tous les appareils**. Un réglage encore utilisé par un horaire ou un
+programme ne peut pas être supprimé ; la phrase donne les noms des programmes à modifier d’abord.
 
 ## Je veux utiliser une position favorite ou une valeur qui change
 
@@ -164,6 +168,7 @@ retardent l’action. Choisir une fin à **07:30** et le réglage de fermeture ;
 dans **Le reste du temps**, choisir le réglage d’ouverture.
 
 L’heure du coucher suit le soleil du lieu enregistré dans Home Assistant.
+**Au plus tôt à** et **Au plus tard à** (facultatifs) l’empêchent de sortir d’une plage.
 Voir [l’écran solaire S09](Atlas-des-ecrans).
 
 **Sans fin** sert à lancer une action une seule fois à son début, sans action de
@@ -227,9 +232,13 @@ Voir [la création S37](Atlas-des-ecrans), [la pièce S40](Atlas-des-ecrans) et 
 Pour commencer, toucher **Nouveau programme**, donner un nom et ajouter un
 appareil. **Aucune commande n’est cochée au départ** : choisir celles que l’on veut
 retrouver dans les réglages. Lire leur description si le nom n’est pas clair.
-Ajouter un deuxième appareil est facultatif. Toucher **Créer le programme**.
+Ajouter un deuxième appareil est facultatif. Toucher **Créer le programme**. Si le nom
+ou l’appareil manque, le message s’affiche juste sous le champ concerné et le champ
+est mis en évidence ; il disparaît dès qu’on le corrige.
 
-Le nouveau programme est alors sélectionné automatiquement. Toucher **Définir
+Le nouveau programme est alors sélectionné automatiquement : en mode **Un seul
+programme**, la carte le montre ; en **liste filtrée**, il est ajouté à la liste
+affichée. **Programme à modifier** le désigne. Toucher **Définir
 les horaires** pour continuer directement. Si aucune commande n’a encore été
 choisie, les régler plus tard dans **Réglages des programmes → Appareils →
 Actions proposées**. Enregistrer aussi la carte pour garder sa présentation.
