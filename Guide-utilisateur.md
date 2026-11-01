@@ -55,12 +55,13 @@ Prenons cet exemple pour le chauffage du salon :
 
 Toucher le **calendrier avec un crayon**, à droite de Chauffage du salon.
 Les horaires déjà créés apparaissent sous les sept barres de la semaine.
+Si rien n'est encore réglé, la carte affiche un bouton **Créer un réglage** à la place des barres : il ouvre directement le formulaire d'un premier horaire.
 
 ![Les horaires du chauffage : Confort le matin et le soir, Éco le reste du temps.](images/guide/s06-schedules.png)
 
 ### 2. Régler le matin
 
-1. Toucher **Ajouter un horaire**, ou la ligne du matin si elle existe déjà.
+1. Toucher **Ajouter un horaire** (**Créer un réglage** s'il n'y en a aucun), ou la ligne du matin si elle existe déjà.
 2. Sous **Début**, saisir **06:30**.
 3. Sous **Fin**, choisir **Jusqu’à…**, puis saisir **08:30**.
 4. Choisir **Tous les jours**.
@@ -152,6 +153,22 @@ les heures. **C’est enregistré dès que tu relâches**, pour ce jour seulemen
 Le bandeau **Modifié · Annuler** permet de revenir en arrière pendant quelques
 secondes : [S21](Atlas-des-ecrans).
 
+Sous la barre, quand une plage est sélectionnée, deux boutons à ne pas confondre :
+
+- **Couper en deux** (icône « fente au milieu ») coupe la plage en deux parties,
+  l’une après l’autre dans le temps ; la partie de droite devient « Rien ».
+- **Copier vers…** (icône « deux feuilles ») recopie la plage sur d’autres jours.
+
+**Déplacer toute la plage** : appui long sur la plage puis, sans lever le doigt,
+glisser de gauche à droite. Elle garde sa durée et avance par pas de 15 minutes ;
+elle s’arrête contre les plages voisines et aux bords du jour. En glissant sur la
+barre d’un autre jour (vue Semaine), elle quitte son jour et passe à celui-là, à la
+même heure ; si une plage s’y trouve déjà, rien n’est déplacé et un message
+l’explique. Une heure de lever ou de coucher du soleil reste liée au soleil et
+garde son décalage. Un horaire ponctuel (utiliser sa poignée ronde), une plage qui
+passe minuit ou une heure solaire avec limites ne se déplacent pas ainsi : un message
+le dit. C’est enregistré au relâchement, avec **Annuler**.
+
 **Copier vers…** permet de choisir d’autres jours. Si une plage existe déjà à cet
 endroit, l’écran montre l’avant et l’après :
 
@@ -220,9 +237,10 @@ Si les boutons manquent, demander à cette personne de les ouvrir.
 
 Les intitulés de Home Assistant peuvent varier légèrement selon sa version.
 
-**Affichage de la carte** permet de choisir **Un seul programme** ou **Plusieurs appareils**.
-Dans **Programmes à afficher**, des interrupteurs par type d’appareil et par programme choisissent
-ce que la carte montre. Sous **Présentation de la journée**, choisir **Barres**, **Cadran 24 heures**, **Double
+**Affichage de la carte** permet de choisir **Un seul programme** ou **Plusieurs programmes**.
+Dans **Programmes à afficher**, un interrupteur par programme choisit ce que la carte montre ; sous chaque
+programme figurent ses appareils. Les boutons **Tout sélectionner par type** (Climatisation, Ouverture…) cochent
+d’un coup tous les programmes qui ont un appareil de ce type. Sous **Présentation de la journée**, choisir **Barres**, **Cadran 24 heures**, **Double
 cadran 12 heures** ou **Liste compacte**. Les cadrans sont aussi possibles en
 liste filtrée. Enregistrer la carte et terminer l’édition du tableau de bord.
 
@@ -246,7 +264,7 @@ Actions proposées**. Enregistrer aussi la carte pour garder sa présentation.
 Dans **Général**, **Pièce du programme** permet de le ranger, par exemple dans
 Salon. Choisir un nom existant ou en écrire un nouveau. Cette pièce est propre
 au programme : elle n’est pas reprise automatiquement de la pièce d’un appareil.
-Dans **Affichage de la carte → Plusieurs appareils**, choisir ensuite cette pièce ou
+Dans **Affichage de la carte → Plusieurs programmes**, choisir ensuite cette pièce ou
 **Toutes les pièces**. Si la carte est vide, vérifier ses filtres.
 
 **Attention aux deux enregistrements :**
