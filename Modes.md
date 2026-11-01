@@ -10,7 +10,7 @@ stables ; renommer un mode ne renomme aucun identifiant d’entité.
 ## Réglages partagés et horaires indépendants
 
 Chaque mode possède ses sept listes de plages (heures, jours, références de réglages). Un nouveau mode
-démarre vide ; copier crée des plages indépendantes : modifier les heures copiées ne change pas la source.
+démarre vide ; copier crée des plages indépendantes qui gardent les appareils visés par chaque plage : modifier les heures copiées ne change pas la source.
 
 Les appareils, les réglages par défaut (« Le reste du temps »), les valeurs propres à un appareil,
 les services autorisés, les conditions, la priorité et les options activé/réappliquer sont partagés

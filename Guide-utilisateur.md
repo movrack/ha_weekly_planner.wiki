@@ -55,7 +55,7 @@ Prenons cet exemple pour le chauffage du salon :
 
 Toucher le **calendrier avec un crayon**, à droite de Chauffage du salon.
 Les horaires déjà créés apparaissent sous les sept barres de la semaine.
-Si rien n'est encore réglé, la carte affiche un bouton **Créer un réglage** à la place des barres : il ouvre directement le formulaire d'un premier horaire.
+Si rien n'est encore réglé pour un appareil, la carte affiche sur sa ligne un bouton **Créer un réglage** à la place des barres : il ouvre directement le formulaire d'un premier horaire pour cet appareil.
 
 ![Les horaires du chauffage : Confort le matin et le soir, Éco le reste du temps.](images/guide/s06-schedules.png)
 
@@ -109,7 +109,7 @@ du programme. Les commandes doivent d’abord y être cochées.
 
 Un réglage peut servir à plusieurs programmes. **Changer Confort de 20 à
 21 °C peut donc changer leurs horaires aussi.** Le crayon ouvre son réglage ; la
-mention **Partagé** signale une utilisation dans un autre programme.
+mention **Aussi utilisé par :** nomme les autres programmes qui s’en servent.
 
 Pour une exception, **Valeur pour cet appareil** permet un autre réglage pour
 cet appareil seulement : [S13](Atlas-des-ecrans). **Revenir à la valeur commune**
@@ -150,7 +150,7 @@ modification en cours. Pour enlever un horaire, ouvrir sa ligne, toucher
 Tu peux aussi modifier la barre directement : faire un **appui long au doigt**, ou
 un clic à la souris, puis sélectionner la plage. Déplacer ses poignées change
 les heures. **C’est enregistré dès que tu relâches**, pour ce jour seulement.
-Le bandeau **Modifié · Annuler** permet de revenir en arrière pendant quelques
+Le bandeau **Enregistré · Annuler** permet de revenir en arrière pendant quelques
 secondes : [S21](Atlas-des-ecrans).
 
 Sous la barre, quand une plage est sélectionnée, deux boutons à ne pas confondre :
@@ -178,13 +178,40 @@ endroit, l’écran montre l’avant et l’après :
 Voir les [jours de copie](Atlas-des-ecrans) et les [choix de remplacement](Atlas-des-ecrans).
 Pour un horaire commencé la veille, utiliser le formulaire plutôt que la barre.
 
+## J’ai plusieurs appareils dans un programme
+
+Chaque appareil a ses propres horaires. Exemple : dans le programme du salon, le
+thermostat est à 15 °C de 7 h à 22 h et le volet se ferme à 7 h. Sur la carte, la
+ligne du volet ne montre que « Fermer », celle du thermostat que « 15 °C ».
+
+- Toucher la barre ou le calendrier d’un appareil ouvre **ses** horaires. En haut
+  de l’écran, une pastille par appareil permet de passer à un autre.
+- Un nouvel horaire est créé pour cet appareil. Sous **Aussi pour :**, toucher un
+  autre appareil pour qu’il suive le même horaire. Seuls les appareils que le
+  réglage choisi sait piloter sont proposés (pas de volet pour « 15 °C ») ; s’il n’y
+  en a aucun, la ligne n’apparaît pas. Tous cochés : l’horaire vaut pour tout le
+  programme, y compris un appareil ajouté plus tard.
+- Un horaire qui sert à plusieurs appareils porte « Aussi : » suivi de leurs noms.
+  Pour le modifier, l’écran demande toujours **Modifier pour :**
+  **Seulement** (le nom de l’appareil) ou **Tous les appareils (N)**. **Seulement**
+  ne change que cet appareil ; les autres gardent l’horaire tel quel. Même question
+  sur la barre, après un glissement ou un choix de réglage ; **Ne rien changer**
+  abandonne la modification. Une modification enregistrée sur la barre affiche
+  **Enregistré · Annuler**.
+- **Supprimer**, en bas de l’écran, n’enlève que les horaires de cet appareil.
+- Dans **Réglages des programmes > Appareils**, retirer un appareil supprime aussi
+  ses horaires propres (un message dit combien). Un appareil ajouté suit les
+  horaires communs à tous les appareils. Retirer une commande d’un appareil
+  propose de lui retirer les horaires qui l’utilisent.
+
 ## Je veux fermer le volet au coucher du soleil
 
-Dans son horaire, sous Début, choisir **Coucher**. Les boutons − et + avancent ou
+Dans son horaire, sous Début, choisir **Coucher du soleil**. Les boutons − et + avancent ou
 retardent l’action. Choisir une fin à **07:30** et le réglage de fermeture ;
 dans **Le reste du temps**, choisir le réglage d’ouverture.
 
 L’heure du coucher suit le soleil du lieu enregistré dans Home Assistant.
+L’action part à la minute exacte calculée (par exemple 17 h 17), décalage compris.
 **Au plus tôt à** et **Au plus tard à** (facultatifs) l’empêchent de sortir d’une plage.
 Voir [l’écran solaire S09](Atlas-des-ecrans).
 
@@ -287,6 +314,18 @@ Sur la carte, toucher **Graphique du jour** sous un appareil ouvre ou ferme son 
 est sous les horaires. Ses flèches changent le jour. Il compare ce
 qui était prévu avec les données disponibles de l’appareil. Toucher le graphique
 ouvre l’historique de Home Assistant : [S15 et S16](Atlas-des-ecrans).
+
+Pour voir une partie de la journée en détail, **zoomez** sur le graphique :
+
+- **Téléphone** : pincez avec deux doigts (écartez pour zoomer, rapprochez pour dézoomer). Une fois zoomé,
+  glissez un doigt à l’horizontale pour déplacer la fenêtre ; faire défiler la page à la verticale marche toujours.
+- **Ordinateur** : maintenez le bouton de la souris et glissez sur le graphique pour entourer la plage voulue ;
+  Ctrl + molette zoome autour du pointeur ; le double clic remet tout.
+- **Clavier** : `+` et `-` zoomment, les flèches déplacent, `0` remet tout.
+
+Quand le graphique est zoomé, la fenêtre affichée (par exemple « 06:00 – 11:00 ») et le bouton
+**Réinitialiser le zoom** apparaissent sous lui. La fenêtre la plus étroite est de 30 minutes. Le zoom est
+oublié quand on change de jour.
 
 [Graphique sans données S45](Atlas-des-ecrans).
 
