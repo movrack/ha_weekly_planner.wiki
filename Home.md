@@ -12,10 +12,11 @@ Cette documentation est en français uniquement.
 - [Guide utilisateur](Guide-utilisateur) : pas à pas, sans jargon.
 - [Atlas des écrans](Atlas-des-ecrans) : toutes les captures commentées.
 - [Modes](Modes) : semaines différentes (Maison, Vacances, Hiver…).
+- [Recettes pour les modes](Recettes-pour-les-modes) : choisir le mode avec un capteur (jour férié, vacances scolaires…).
 
 ## Pour qui prépare la carte ou l’intégration
 - [Configuration YAML de la carte](Configuration-YAML-de-la-carte) : options, valeurs par défaut, filtres.
 - [Actions génériques](Actions-generiques) : thermostat, volet, valeur d’une entité, automatisation.
 - [Intégrateurs](Integrateurs) : modèle, services, entités, permissions, options.
 
-Les sources de cette documentation sont dans le dossier `docs/` du dépôt ; ce wiki en est une copie publiée.
+Les sources de cette documentation sont dans le dossier `wiki/` du dépôt ; ce wiki en est une copie publiée.

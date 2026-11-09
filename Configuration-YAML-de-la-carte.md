@@ -11,13 +11,13 @@ non appliquées. L’historique repart à zéro après un enregistrement réussi
 rappelle pas une commande déjà envoyée à un appareil. Un programme nouvellement
 créé est sélectionné automatiquement et **Définir les horaires** ouvre ses horaires.
 
-Un programme avec double cadran :
+Un programme avec vue d’ensemble radiale :
 
 ```yaml
 type: custom:weekly-planner-card
 program: YOUR_PROGRAM_ID
 title: Salon
-schedule_view: radial_12h
+schedule_view: radial
 show_chart: true
 ```
 
@@ -33,6 +33,7 @@ filter:
 
 | Option | Comportement |
 |---|---|
+| `type` | `custom:weekly-planner-card`. |
 | `program` | Identifiant interne existant, ou nom de programme (voir ci-dessous). Une valeur non vide affiche ce programme au lieu d’appliquer les filtres. |
 | `filter.types` | Domaines d’entités présents dans les programmes. Absent ou vide = tous les domaines. Les domaines inconnus restent utilisables. |
 | `filter.area` | Correspondance exacte avec la pièce du programme, définie dans Général. Les pièces HA des appareils ne sont pas déduites. |
@@ -83,10 +84,10 @@ regrouper les programmes, indépendant des pièces des appareils.
 
 Les cadrans partagent les couleurs, repères horaires et marqueurs solaires des
 barres. Le double cadran affiche minuit–midi à l’intérieur et midi–minuit à
-l’extérieur. Toucher un cadran ouvre les horaires ; ses arcs ne se déplacent pas.
+l’extérieur. Un clic ou un appui long sur un cadran permet de modifier ses arcs avec les poignées.
 En liste compacte, toucher une ligne déplie sa barre. La semaine se déplie à la
-demande. Toucher le titre d’une modale agrandit sa largeur sur ordinateur ;
-sur téléphone elle occupe déjà l’écran.
-
+demande. Une modale a un bouton **Agrandir / réduire** (flèches, à côté de la croix)
+qui élargit sa largeur sur ordinateur ; sur téléphone elle occupe déjà l’écran et
+un balayage vers le bas sur son en-tête la ferme.
 
 [Accueil](Home) · [Guide utilisateur](Guide-utilisateur)

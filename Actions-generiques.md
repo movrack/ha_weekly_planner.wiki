@@ -31,7 +31,7 @@ distincte. Un préréglage absent n’est jamais inventé.
 Un bouton de position favorite exécute une action ; il n’expose pas forcément le pourcentage mémorisé.
 Pour l’utiliser tout en gardant le volet dans le programme :
 
-1. Créer ou modifier un réglage et choisir **Une autre entité** comme cible de l’action.
+1. Créer ou modifier un réglage ; sous **Options avancées** de l’éditeur d’action, choisir **Une autre entité** comme cible de l’action.
 2. Sélectionner le bouton exposé par HA et son action `button.press`.
 3. Vérifier que ce service est coché dans les actions proposées de l’appareil du programme.
 4. Programmer le réglage sans fin, pour un appui unique.
@@ -48,7 +48,7 @@ signifier Favorite. Si HA n’expose aucune action correspondante, Weekly Planne
 
 ## Lire une valeur dans une entité
 
-Pour un champ de service, choisir **Valeur d’une entité**, puis la source, puis son état ou un attribut.
+Pour un champ de service, sous **Options avancées** de l’éditeur d’action, choisir **Valeur d’une entité**, puis la source, puis son état ou un attribut.
 L’aperçu montre la valeur actuelle ; l’exécution la relit. Par exemple, un assistant peut fournir
 la position d’un volet :
 
@@ -80,5 +80,7 @@ de pause globale.
 Les contrôles automatisés couvrent la découverte des métadonnées, les domaines inconnus, les restrictions
 de services, les cibles explicites et les sources dynamiques. Ces exemples ne prétendent pas à un essai
 physique d’un thermostat ou d’un volet précis. Remplacer les identifiants d’exemple par les vrais.
+Voir le [README des intégrateurs](https://github.com/movrack/ha_weekly_planner/blob/develop/README.md) et la [référence des modes](Modes).
+
 
 [Accueil](Home) · [Intégrateurs](Integrateurs) · [Modes](Modes)
