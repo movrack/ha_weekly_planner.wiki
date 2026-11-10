@@ -75,6 +75,46 @@ de HA à la désactivation. Priorités, conditions, pause globale et réapplicat
 habituelles du programme. Vacances est un mode hebdomadaire ordinaire, distinct de l’interrupteur
 de pause globale.
 
+## Lancer une séquence avec des délais
+
+Un horaire porte une seule action pour un seul appareil. Pour enchaîner plusieurs étapes avec des délais
+(par exemple à 07:39 allumer un ampli, puis une minute plus tard régler le volume et lancer un morceau),
+gardez la séquence dans un **script** Home Assistant et laissez le programme le démarrer. Un script est
+l’objet natif d’une liste ordonnée d’actions : il accepte `delay`, `wait_template`, `wait_for_trigger` et
+`repeat`.
+
+1. Dans Home Assistant, créer le script, par exemple `script.reveil_musical` :
+
+   ```yaml
+   sequence:
+     - action: media_player.turn_on
+       target: { entity_id: media_player.exemple_ampli }
+     - delay: "00:01:00"
+     - action: media_player.volume_set
+       target: { entity_id: media_player.exemple_ampli }
+       data: { volume_level: 0.44 }
+     - action: music_assistant.play_media
+       target: { entity_id: media_player.exemple_ampli }
+       data: { media_id: "Liste exemple", media_type: playlist }
+   ```
+
+   Une étape qui demande du texte libre, comme le nom du morceau, reste dans le script : l’éditeur d’action
+   masque les services qui demandent du texte brut, mais un script n’a pas cette limite.
+2. Dans le programme, ajouter l’entité `script.*` comme appareil et autoriser `script.turn_on` dans ses
+   actions proposées.
+3. Créer un réglage qui appelle `script.turn_on`, sans heure de fin (un démarrage ponctuel).
+4. Ajouter un horaire à l’heure voulue, par exemple 07:39, sur les jours voulus.
+
+Une automatisation sans déclencheur fonctionne de la même façon : autoriser `automation.trigger` et le
+programme exécute ses actions à l’heure de l’horaire. Pour attendre un état plutôt qu’un délai fixe, utilisez
+`wait_template` dans le script (par exemple jusqu’à ce que le lecteur soit au repos).
+
+Weekly Planner ne fait que démarrer le script. Une fois lancée, la séquence appartient à Home Assistant :
+elle n’est pas affichée étape par étape sur la carte, elle n’est pas annulée quand le programme est mis en
+pause ou quand le mode change, et l’option `mode` du script (`single`, `restart`, `queued`) décide ce que
+fait un second démarrage. Les services du domaine `homeassistant` et de quelques autres restent réservés aux
+administrateurs ; `script` et `automation` n’en font pas partie.
+
 ## Limites de vérification
 
 Les contrôles automatisés couvrent la découverte des métadonnées, les domaines inconnus, les restrictions
