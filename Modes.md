@@ -10,8 +10,8 @@ Vacances est un mode ordinaire. Un nom ne choisit aucune date et ne suspend rien
 Le mode vient d’une entité Home Assistant `input_select` ou `select`, que vous avez
 probablement déjà (un bouton du tableau de bord, un panneau d’alarme, une automatisation).
 
-1. Ouvrir **Paramètres → Appareils et services → Weekly Planner → Configurer**.
-2. Choisir le **Sélecteur de mode** (facultatif). Seuls les administrateurs peuvent le faire.
+1. Ouvrir **Paramètres → Appareils et services → Weekly Planner → Configurer**, puis **Réglages**.
+2. Dans **Mode et jour férié**, choisir le **Sélecteur de mode** (facultatif). Seuls les administrateurs peuvent le faire.
 3. Choisir le **Mode par défaut** parmi les options de ce sélecteur.
 
 Les options du sélecteur sont les modes. Weekly Planner ne fait que lire le sélecteur ; il ne le
@@ -74,11 +74,19 @@ que X) ».
   seul nom a changé, les horaires suivent le nouveau nom dans tous les programmes. L’écran des
   horaires (pas la carte) indique **Le mode X a été renommé en Y**, avec un bouton **Annuler**
   pendant une semaine et un bouton **OK** qui ferme l’avis.
-- **Tout autre cas** : Weekly Planner ne devine pas. L’ancien mode garde ses horaires, marqué
+- **Tout autre cas** : Weekly Planner ne devine pas. Le mode sans option garde ses horaires, marqué
   **n’existe plus** (il n’est jamais utilisé), et rien n’est effacé. Un avis dans l’écran des
   horaires propose chaque nouvelle option (« Est-ce devenu… ? ») ou **Supprimer ses horaires**, et
   un message de réparation (« un mode ne correspond à aucune option ») y renvoie. Rien ne change
   tant que vous n’avez pas répondu.
+
+## Jour férié
+
+Un jour férié est un réglage de chaque mode, pas un mode. Dans la fenêtre des horaires, ouvrir **Jour férié** à la
+fin du cadre **Horaires** et activer **Horaires différents les jours fériés** ; choisir **Mêmes horaires que :** un
+jour de la semaine, ou **Mes propres horaires**. Désactiver garde le réglage en mémoire. Le mode est prioritaire sur
+le jour férié : le jour férié ne s’applique qu’au mode actuel. L’entité qui dit si aujourd’hui est un jour férié se
+choisit dans **Configurer → Réglages → Mode et jour férié** ; voir la [référence](Integrateurs#jour-férié).
 
 ## Suspension et priorité
 
@@ -89,7 +97,7 @@ Vacances. Un mode n’ajoute jamais de priorité : entre programmes qui partagen
 petit numéro de priorité gagne toujours.
 
 Un changement de mode recalcule l’action pour l’heure actuelle et ne rejoue pas les actions
-passées. Il n’active pas un programme désactivé et ne saute pas ses conditions.
+passées. Il n’active pas un programme en pause et ne saute pas ses conditions.
 
 ## Automatisations
 
@@ -106,8 +114,5 @@ data:
 Un changement selon la date (été / hiver) est une automatisation qui change le sélecteur. Des
 exemples prêts à l’emploi (capteur de jour travaillé, vacances scolaires, absent quand personne
 n’est là) sont dans les [Recettes pour les modes](Recettes-pour-les-modes).
-
-Fichiers sources : `custom_components/weekly_planner/{modes,engine,config_flow}.py`,
-`frontend/src/components/{schedule-dialog,mode-notice}.ts`.
 
 [Accueil](Home) · [Guide utilisateur](Guide-utilisateur) · [Actions génériques](Actions-generiques)

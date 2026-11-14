@@ -62,18 +62,18 @@ Une valeur invalide, absente ou indisponible produit une erreur d’action, jama
 remplacement silencieuse. Changer une source ne déclenche pas à lui seul une action programmée.
 Les sources fournissent des valeurs de champs, pas des cibles.
 
-## Activer une automatisation pendant une plage horaire
+## Activer une automatisation pendant une période
 
 1. Ajouter l’entité `automation.*` et autoriser `automation.turn_on` et `automation.turn_off`.
 2. Créer les réglages Activée et Désactivée avec ces services.
 3. Choisir Désactivée comme réglage **Le reste du temps** de l’entité.
-4. Ajouter une plage bornée, par exemple 18:00–23:00, avec Activée.
+4. Ajouter un horaire borné, par exemple 18:00–23:00, avec Activée.
 
-Cela active ses déclencheurs pendant la plage ; cela ne lance pas l’automatisation maintenant
+Cela active ses déclencheurs pendant l’horaire ; cela ne lance pas l’automatisation maintenant
 (`automation.trigger` est une autre action). Les actions déjà en cours suivent l’option `stop_actions`
 de HA à la désactivation. Priorités, conditions, pause globale et réapplication suivent les règles
 habituelles du programme. Vacances est un mode hebdomadaire ordinaire, distinct de l’interrupteur
-de pause globale.
+**Suspension de tous les programmes**.
 
 ## Lancer une séquence avec des délais
 
@@ -115,12 +115,9 @@ pause ou quand le mode change, et l’option `mode` du script (`single`, `restar
 fait un second démarrage. Les services du domaine `homeassistant` et de quelques autres restent réservés aux
 administrateurs ; `script` et `automation` n’en font pas partie.
 
-## Limites de vérification
+## Voir aussi
 
-Les contrôles automatisés couvrent la découverte des métadonnées, les domaines inconnus, les restrictions
-de services, les cibles explicites et les sources dynamiques. Ces exemples ne prétendent pas à un essai
-physique d’un thermostat ou d’un volet précis. Remplacer les identifiants d’exemple par les vrais.
-Voir le [README des intégrateurs](https://github.com/movrack/ha_weekly_planner/blob/develop/README.md) et la [référence des modes](Modes).
-
+Remplacer les identifiants d’entités d’exemple par les vrais identifiants.
+Voir [la référence des intégrateurs](Integrateurs) et [la référence des modes](Modes).
 
 [Accueil](Home) · [Intégrateurs](Integrateurs) · [Modes](Modes)
