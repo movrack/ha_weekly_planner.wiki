@@ -113,6 +113,6 @@ data:
 
 Un changement selon la date (été / hiver) est une automatisation qui change le sélecteur. Des
 exemples prêts à l’emploi (capteur de jour travaillé, vacances scolaires, absent quand personne
-n’est là) sont dans les [Recettes pour les modes](Recettes-pour-les-modes).
+n’est là) sont dans les [Recettes](Recettes).
 
 [Accueil](Home) · [Guide utilisateur](Guide-utilisateur) · [Actions génériques](Actions-generiques)

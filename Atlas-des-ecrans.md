@@ -30,7 +30,7 @@ Le mode se choisit en dehors de Weekly Planner. Les horaires de chaque mode se p
 
 ### S39 — Choisir l’entité qui donne le mode
 
-Le sélecteur de mode se règle une fois dans les options de l’intégration ([S35](#s35)) et ses options sont les modes. Une entité qui change d’état, comme un capteur, ne donne pas le mode directement : une automatisation change le sélecteur ([recettes](Recettes-pour-les-modes)).
+Le sélecteur de mode se règle une fois dans les options de l’intégration ([S35](#s35)) et ses options sont les modes. Une entité qui change d’état, comme un capteur, ne donne pas le mode directement : une automatisation change le sélecteur ([recettes](Recettes)).
 
 ![Choisir l’entité qui donne le mode](images/guide/s39-modes-external.png)
 
@@ -46,7 +46,7 @@ Définir la pièce dans Général (« Pièce du programme ») puis Appliquer au 
 
 ### S41 — Filtres et présentation
 
-Choisir la pièce, les programmes à afficher et la présentation de la journée. Les interrupteurs « Bouton Graphique sous chaque appareil » et « Graphique ouvert d’office » règlent le graphique.
+Choisir les programmes à afficher (dont la pièce) et l’affichage. Les interrupteurs « Bouton Graphique » et « Graphique ouvert par défaut » règlent le graphique.
 
 ![Filtres et présentation](images/guide/s41-card-filter.png)
 
@@ -104,7 +104,7 @@ Une carte fixée sur le chauffage du salon donne accès à ses horaires sans pas
 
 ## S03 — Cadran de 24 heures
 
-Le cadran présente les horaires du jour et leur légende. Un clic ou un appui long permet de modifier les arcs avec leurs poignées.
+Le cadran présente les horaires du jour et leur légende. Un appui long (doigt ou souris) permet de modifier les arcs avec leurs poignées ; un simple clic ne modifie rien.
 
 ![S03 — Cadran de 24 heures](images/guide/s03-radial.png)
 
@@ -164,7 +164,7 @@ Dans **Options avancées**, les choix Lever et Coucher remplacent l’heure fixe
 
 ## S10 — Action sans fin
 
-Sans fin crée une action ponctuelle : elle est lancée au début, sans retour automatique à « Le reste du temps ».
+Ponctuelle crée une action lancée une seule fois : elle est lancée au début, sans retour automatique à « Le reste du temps ».
 
 ![S10 — Action sans fin](images/guide/s10-one-shot.png)
 
@@ -228,7 +228,7 @@ Le bouton **Agrandir / réduire** (flèches, à côté de la croix) élargit la 
 
 ## S18 — Édition directe sur une barre
 
-Un clic à la souris ou un appui long au doigt affiche les poignées et les actions de l’horaire sélectionné : **Couper en deux**, **Copier sur d’autres jours**, **Effacer** et le choix du réglage.
+Un appui long, au doigt ou à la souris, affiche les poignées et les actions de l’horaire sélectionné : **Couper en deux**, **Copier sur d’autres jours**, **Effacer** et le choix du réglage.
 
 ![S18 — Édition directe sur une barre](images/guide/s18-bar-edit.png)
 
@@ -260,7 +260,7 @@ Après l’enregistrement au relâcher, le bandeau Enregistré · Annuler permet
 
 ## S24 — Affichage : liste filtrée
 
-Choix de la pièce, présentation de la journée et réglages du graphique pour « Plusieurs programmes ».
+Choix des programmes à afficher (dont la pièce), de l’affichage et réglages du graphique pour « Plusieurs programmes ».
 
 ![S24 — Affichage : liste filtrée](images/guide/s24-card-filter-settings.png)
 
