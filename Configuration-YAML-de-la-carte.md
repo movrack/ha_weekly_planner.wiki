@@ -1,44 +1,20 @@
 # Configuration YAML de la carte
 
+Toutes les options de la carte, avec leur valeur par défaut. L’éditeur visuel et le YAML donnent le même résultat.
+
+
 L’éditeur distingue deux portées :
 
 - **Affichage de la carte** : titre, programme ou filtres, vue et visibilité du graphique. Le bouton Enregistrer de Lovelace conserve ces choix pour cette carte.
-- **Réglages des programmes** : données partagées par toutes les cartes. **Appliquer au programme** enregistre immédiatement dans l’intégration. Annuler ensuite l’éditeur Lovelace ne revient pas sur cet enregistrement. Cette section est réservée aux administrateurs.
+- **Réglages des programmes** : données partagées par toutes les cartes. **Appliquer au programme** enregistre immédiatement dans l’intégration. Annuler ensuite l’éditeur Lovelace ne revient pas sur cet enregistrement. Elle se trouve dans le panneau **Programmes** de la barre latérale, ouvert à toute personne qui peut modifier.
 
-Les brouillons et leur historique Annuler/Rétablir sont conservés entre les onglets
+Les brouillons et leur historique Annuler/Refaire sont conservés entre les onglets
 et les programmes pendant l’édition. Fermer l’éditeur abandonne les modifications
 non appliquées. L’historique repart à zéro après un enregistrement réussi ; il ne
 rappelle pas une commande déjà envoyée à un appareil. Un programme nouvellement
 créé est sélectionné automatiquement et **Définir les horaires** ouvre ses horaires.
 
-Un programme avec un cadran de 24 heures :
-
-```yaml
-type: custom:weekly-planner-card
-program: YOUR_PROGRAM_ID
-title: Salon
-schedule_view: radial
-```
-
-La journée d’aujourd’hui en liste d’horaires :
-
-```yaml
-type: custom:weekly-planner-card
-program: YOUR_PROGRAM_ID
-schedule_view: times
-```
-
-Plusieurs programmes en liste compacte :
-
-```yaml
-type: custom:weekly-planner-card
-title: Horaires
-schedule_view: list
-filter:
-  types:
-    - climate
-    - cover
-```
+Les exemples de cartes sont dans le [README](https://github.com/movrack/ha_weekly_planner/blob/main/README.fr.md#exemples).
 
 | Option | Comportement |
 |---|---|
@@ -48,11 +24,15 @@ filter:
 | `filter.area` | Une pièce (un texte) ou plusieurs pièces (une liste de textes) ; un programme est montré quand sa pièce correspond à l’une d’elles. La pièce d’un programme est définie dans Général. Les écritures d’une même pièce sont regroupées (majuscules, accents, `_` et `-` ignorés) et un texte qui est l’identifiant ou le nom d’une pièce Home Assistant affiche le nom de cette pièce : `bureau`, `Bureau` et `chambre_celine_manu` apparaissent comme **Bureau** et **Chambre Céline Manu**. Choisir une telle pièce enregistre son identifiant, sinon le texte ; une ancienne valeur sélectionne toujours la bonne pièce. Rien de ce qui est enregistré dans les programmes ne change, et les pièces HA des appareils ne sont pas déduites. |
 | `filter.programs` | Liste facultative d’identifiants ou de noms de programmes (voir ci-dessous), croisée avec les autres filtres. Absent = tous, futurs compris ; `[]` = aucun. |
 | `title` | Titre facultatif. |
-| `schedule_view` | `bars` par défaut, `list`, `radial` pour 24 h, `radial_12h` pour deux cercles de 12 h, `compare` (**Comparateur** : un seul jour à la fois pour toute la carte (puces lun. à dim. et **Jour férié**, aujourd’hui par défaut), une barre par appareil, tous programmes mélangés dans l’ordre de `sort` et `order` ; lecture seule, une icône en haut à droite ouvre le choix du programme à modifier ; les barres d’un programme en pause sont grisées et disent « en pause » ; une puce **Jour férié** apparaît quand un jour férié est activé pour un programme de la carte) ou `times` (**Horaires du jour** : la journée d’aujourd’hui en liste, une ligne par période avec son réglage, sa fin et un repère « Maintenant » ; l’icône calendrier de l’en-tête ouvre la journée dans la fenêtre des horaires). Disponibles pour un programme ou une liste filtrée. |
+| `schedule_view` | `bars` par défaut, `list`, `radial` pour 24 h, `radial_12h` pour deux cercles de 12 h, `compare` (**Comparateur** : un jour à la fois pour toute la carte (une rangée de puces de jours, aujourd’hui par défaut, un seul choix), une barre par appareil, tous programmes mélangés dans l’ordre de `sort` et `order` ; une barre ou un titre de jour ouvre ce jour dans la fenêtre des horaires par un appui long (souris aussi) ou Entrée ou Espace, jamais par un simple clic ; une icône en haut à droite ouvre le choix du programme à modifier ; les barres d’un programme en pause sont grisées et disent « en pause » ; une puce **Jour férié** après dimanche, grisée quand aucun programme de la carte n’a de jour férié) ou `times` (**Horaires du jour** : la journée d’aujourd’hui en liste, une ligne par période avec son réglage, sa fin et un repère « Maintenant » ; l’icône calendrier de l’en-tête ouvre la journée dans la fenêtre des horaires). Disponibles pour un programme ou une liste filtrée. |
 | `sort` | Ordre de la liste : `type` (défaut : par type A→Z puis par nom ; types nommés par Home Assistant, avec un petit titre chacun), `area` (par pièce A→Z avec titres, programmes sans pièce sous « Autres »), `name` (A→Z) ou `custom` (la liste `order`). Le premier appareil d’un programme donne son type. |
 | `order` | Avec `sort: custom` : identifiants de programmes dans l’ordre voulu. Réglé dans l’éditeur (poignée ou boutons monter/descendre). Un programme absent de la liste passe à la fin (par type puis nom) ; un identifiant inconnu est ignoré. |
 | Format de l’heure | Pas d’option : la carte suit le réglage 12 h ou 24 h de votre profil Home Assistant (12 h affiche am/pm, « minuit » et « midi » ; les champs d’heure de l’éditeur d’horaire affichent l’heure choisie, par exemple « = 10:30 pm », en dessous). |
 | `show_chart` | Booléen, `true` par défaut. Actif : un bouton **Graphique du jour** sous chaque appareil sur la carte, et le graphique dans la fenêtre des horaires. Éteint : ni bouton ni graphique nulle part sur cette carte. Dans l’éditeur : « Bouton Graphique sous chaque appareil ». |
+| `show_group_labels` | Booléen, `true` par défaut. Vue Comparaison triée par `type` ou `area` avec deux groupes ou plus : le nom du type (ou de la pièce) est affiché au-dessus de chaque groupe. Éteint : seul un petit espace sépare les groupes. Sans effet avec un seul groupe, avec les autres vues ou avec le tri par nom ou personnalisé. Dans l’éditeur : « Afficher les noms de type » (grisé avec sa raison quand il n’a pas d’effet). |
+| `show_schedule_list` | Booléen, `false` par défaut. Actif : sous les barres, le cadran 24 h et le double cadran 12 h de chaque programme (et appareil), une liste **Horaires** montre la journée d’aujourd’hui comme **Horaires du jour**, entre le graphique principal et les boutons Semaine et Graphique du jour. Toujours visible, sans repli. Une ligne ouvre son horaire par un appui long (souris aussi) ou Entrée ou Espace, jamais par un simple clic (un rappel dit comment faire), et seulement quand la modification est permise. Absente de la liste compacte, de **Comparateur** et de **Horaires du jour**. Dans l’éditeur : « Afficher les horaires ». |
+| `show_week_button` | Booléen, `true` par défaut. Actif : un bouton **Semaine** sous chaque appareil sur la carte. Éteint : plus de bouton Semaine sur la carte ; la fenêtre des horaires garde sa semaine. Dans l’éditeur : « Bouton Semaine ». L’ancienne clé `show_week` reste ignorée. |
+| `week_collapsed` | Booléen, `true` par défaut : la semaine sous chaque appareil démarre repliée (`false` : ouverte). N’a d’effet que si `show_week_button` est actif. Dans l’éditeur : l’interrupteur « Semaine ouverte par défaut » (l’inverse). Un clic sur le bouton Semaine l’ouvre ou la replie ; le navigateur mémorise ce choix par carte et par appareil, et il prime ensuite. |
 | `chart_collapsed` | Booléen, `true` par défaut : le graphique sous chaque appareil démarre fermé (`false` : ouvert). N’a d’effet que si `show_chart` est actif. Dans l’éditeur : l’interrupteur « Graphique ouvert par défaut » (l’inverse). Un choix fait avec le bouton du graphique est mémorisé par navigateur, par carte et par appareil, et prime ensuite. |
 
 **Référence YAML.** Toutes les options de l’éditeur visuel se règlent aussi dans l’éditeur de code YAML,
@@ -80,7 +60,11 @@ schedule_view: bars             # bars | list | radial | radial_12h | times | co
 sort: type                      # type | area | name | custom (défaut type)
 order: []                       # identifiants de programmes, si sort vaut custom
 show_chart: true                # défaut true
+show_week_button: true          # défaut true
+show_group_labels: true         # défaut true
+show_schedule_list: false       # défaut false
 chart_collapsed: true           # défaut true (replié)
+week_collapsed: true            # défaut true (replié)
 filter:                         # ignoré si `program` est renseigné
   types: [climate, cover]       # défaut : tous
   area: Salon                   # défaut : toutes les pièces ; un texte ou une liste : [Salon, Bureau]
@@ -118,5 +102,3 @@ Retirer une source enlève seulement son affichage. Ces options ne commandent ja
 Les courbes de même unité partagent une échelle. Trois unités différentes au plus : l’échelle principale à gauche et deux à
 droite, chacune dans la couleur de sa première courbe. Retirez une source d’une autre unité avant d’ajouter une quatrième unité.
 Seul l’état de l’entité complémentaire est lu ; ses attributs ne sont pas proposés comme sources numériques.
-
-[Accueil](Home) · [Guide utilisateur](Guide-utilisateur)

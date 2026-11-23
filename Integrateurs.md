@@ -1,5 +1,9 @@
 # Intégrateurs : modèle, services, options et permissions
 
+Dans l’interface, « appareil » désigne une entité HA, pas un identifiant du registre des appareils. Un programme peut en contenir plusieurs.
+
+## Modèle et exécution
+
 Dans l’interface, « appareil » désigne une entité HA, pas un identifiant du registre
 des appareils. Un programme peut en contenir plusieurs.
 
@@ -21,8 +25,14 @@ Le moteur recalcule l’action voulue et agit aux transitions. Il ne force pas e
 continu l’état observé et ne détecte pas les réglages manuels pour les corriger.
 Leur affichage dans le graphique ne modifie pas cette règle.
 
+Un réglage extérieur (utilisateur, autre automatisation) reste donc jusqu’à la prochaine frontière
+de segment, où le moteur envoie l’action du nouveau segment sans lire l’état de l’appareil, même si
+sa valeur est la même ; après le dernier horaire, le défaut est envoyé s’il y en a un, sinon rien.
+Exemple : 18 °C de 10:00 à 20:00, puis 17 °C de 20:00 à 21:00 ; un réglage à 20 °C à 12:00 reste
+jusqu’à 20:00, puis 17 °C est envoyé.
+
 - **Avec fin** : action au début, puis défaut éligible ou action du programme qui reprend la main à la fin.
-- **Ponctuelle** : action lancée une seule fois, aucun événement de fin, jamais rejouée après son heure. Un horaire borné prioritaire peut la supprimer.
+- **À cette heure seulement** : action lancée une seule fois, aucun événement de fin, jamais rejouée après son heure. Un horaire borné prioritaire peut la supprimer.
 - **Priorité** : c’est un rang (1, 2, 3…, sans plafond) dans un groupe de programmes qui partagent un appareil ; le rang 1 gagne entre les horaires éligibles actifs, le programme le plus ancien départage les égalités. L’interface ne la saisit pas (glisser-déposer) ; `priority` reste dans le YAML et l’API. Commande `weekly_planner/program/priorities` : liste `{id, revision}` dans le nouvel ordre d’un groupe, tout ou rien ; `weekly_planner/program/save` accepte aussi `group_order`. Sans horaire actif, le programme activé le plus prioritaire contenant l’entité fournit son défaut facultatif.
 - **Conditions** : toutes les conditions du programme doivent être satisfaites pour ses horaires. Une condition fausse n’est pas une commande d’arrêt générique ; les règles des défauts comptent encore.
 - **Redémarrage** : stabilisation de 30 s, puis réapplication facultative de l’action bornée ou du défaut en cours après un redémarrage, une activation ou une modification. Les fins manquées sont rattrapées, pas les actions ponctuelles passées.
@@ -105,8 +115,8 @@ data:
   option: Absent
 ```
 
-Voir les [modes](Modes), les [exemples de modes](Recettes) et les
-[exemples d’actions natives](Actions-generiques).
+Voir le [sélecteur de mode](Configuration#le-sélecteur-de-mode), les [exemples de modes](Recettes) et les
+[actions des réglages](Reglages#ce-que-peut-faire-un-réglage).
 
 ### Jour férié
 
@@ -134,7 +144,7 @@ sont refusées, aussi lors de l’enregistrement d’un programme ou d’un rég
 - Revenir à une version plus ancienne : restaurez `.storage/weekly_planner` depuis la sauvegarde faite avant la mise à jour
   (une version sans jour férié refuse d’enregistrer un programme qui en a un).
 - **Sur la carte** : quand aujourd’hui est un jour férié qui change un programme, une ligne sous « Mode » dit « Aujourd’hui férié : horaires du dimanche » ou « Aujourd’hui férié : horaires propres » (masquée si le jour copié est le vrai jour). La barre d’aujourd’hui, la ligne d’aujourd’hui de la semaine et la vue Horaires du jour montrent ce qui tourne vraiment ; elles ne se modifient pas directement ce jour-là (utilisez la section **Jour férié** de la fenêtre des horaires ; l’icône calendrier de l’en-tête ouvre toujours la fenêtre). « Ensuite : demain … » ignore un éventuel jour férié demain.
-- **Dans la fenêtre des horaires** : une section repliable **Jour férié** à la fin du cadre **Horaires**, après la liste des horaires, fermée par défaut et masquée sans entité, avec un interrupteur *Horaires différents les jours fériés* (désactivé = jour normal, et le réglage reste en mémoire : le réactiver le fait revenir ; activé pour la première fois = horaires du dimanche), puis deux choix : *Mêmes horaires que :* un jour de la semaine, ou *Mes propres horaires* (une journée réglée comme les autres, horaires par appareil permis ; un horaire qui passe minuit est coupé à 24 h). Choisir *Mêmes horaires que :* garde vos propres horaires en mémoire. La section s’affiche pour chaque mode, actif ou non : chaque mode a son propre réglage. Un mode qui en suit un autre montre le jour férié de sa source, en lecture seule.
+- **Dans la fenêtre des horaires** : une section repliable **Jour férié** à la fin du panneau **Horaires**, après la liste des horaires, fermée par défaut et masquée sans entité, avec un interrupteur *Horaires différents les jours fériés* (désactivé = jour normal, et le réglage reste en mémoire : le réactiver le fait revenir ; activé pour la première fois = horaires du dimanche), puis deux choix : *Mêmes horaires que :* un jour de la semaine, ou *Mes propres horaires* (une journée réglée comme les autres, horaires par appareil permis ; un horaire qui passe minuit est coupé à 24 h). Choisir *Mêmes horaires que :* garde vos propres horaires en mémoire. La section s’affiche pour chaque mode, actif ou non : chaque mode a son propre réglage. Un mode qui en suit un autre montre le jour férié de sa source, en lecture seule.
 
 ## Entités et services HA
 
@@ -204,13 +214,14 @@ Les interrupteurs de programme et l’interrupteur global utilisent `switch.turn
 | `admin_only` | `false` | Limite les modifications des programmes et réglages. Les interrupteurs restent des commandes séparées ; le mode se choisit sur l’entité sélecteur, pas dans Weekly Planner. |
 | `mode_selector` | aucun | Dans la sous-section **Mode et jour férié** du formulaire. Entité `input_select` ou `select` facultative dont l’état est le mode actif, puis un mode par défaut parmi ses options. Réservé aux administrateurs. |
 | `holiday_entity`, `holiday_invert` | aucune, `false` | Dans la même sous-section **Mode et jour férié** (le mode est prioritaire sur le jour férié, qui ne s’applique qu’au mode actuel). Entité jour férié facultative de la maison et la case « Cette entité est allumée les jours travaillés, pas les jours fériés ». Réservé aux administrateurs ; rangé avec le sélecteur de mode, pas dans les options de l’entrée. |
-| `reapply_default` | `true` | Valeur de départ de **Réappliquer** pour tout nouveau programme (carte, WebSocket, programme d’un fichier YAML sans `reapply`). |
+| `reapply_default` | `true` | Valeur de départ de **Renvoyer le réglage en cours** pour tout nouveau programme (carte, WebSocket, programme d’un fichier YAML sans `reapply`). |
 | `notify_delay_min` | `30` | Notification d’entité indisponible, 1 à 1440 minutes. |
 | `debounce_min` | `2` | Délai de stabilité des conditions, 0 à 60 minutes. |
 
-Les actions sensibles sont protégées côté serveur indépendamment de `admin_only`
-(voir [actions.py](https://github.com/movrack/ha_weekly_planner/blob/main/custom_components/weekly_planner/actions.py)). Les réglages
-partagés sont affichés aux administrateurs. Horaires et réglages dépendent aussi
+Indépendamment de `admin_only`, on ne peut enregistrer une action que si ses propres droits
+Home Assistant permettent cet appel (contrôle des entités visées, services réservés aux
+administrateurs) ; voir [rights.py](https://github.com/movrack/ha_weekly_planner/blob/main/custom_components/weekly_planner/rights.py). Les réglages
+partagés sont affichés à toute personne qui peut modifier. Horaires et réglages dépendent aussi
 de `can_edit` et de l’état du stockage. Le rechargement demandé par un utilisateur
 nécessite les droits administrateur.
 
@@ -302,5 +313,3 @@ vérifier sa cible, les fonctions supportées, les attributs et `allowed_service
 Utiliser les attributs de l’interrupteur, les réparations, les notifications et journaux HA. Réparations créées par l’intégration : `missing_entities`, `yaml_invalid`, `modes_now_global` et `mode_option_missing`. Les notifications persistantes signalent une entité indisponible dont l’action reste en attente, une action qui n’a pas pu être exécutée et un fichier de configuration illisible (programmes en pause, rien n’est écrasé).
 Les appels échoués ont des reprises bornées ; une valeur invalide est signalée
 sans répétition de la même valeur refusée.
-
-[Accueil](Home) · [Configuration YAML](Configuration-YAML-de-la-carte)
