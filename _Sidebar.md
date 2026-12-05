@@ -16,6 +16,8 @@
 - [Suivre le soleil](Guide-soleil)
 - [Des horaires selon le mode](Guide-modes)
 - [Les jours fériés](Guide-jour-ferie)
+- [Les conditions](Guide-conditions)
+- [Modifier en YAML](Guide-modifier-yaml)
 - [Pause, saut et suspension](Guide-pause-saut)
 - [Changer la présentation](Guide-presentation)
 - [Comprendre ce qui s’est passé](Guide-comprendre)
@@ -39,6 +41,8 @@
 - [Chauffe-eau](Recette-chauffe-eau)
 - [Arrosage](Recette-arrosage)
 - [Veilleuse](Recette-veilleuse-enfant)
+- [Voiture préchauffée](Recette-voiture-chauffee)
+- [Anticipation du chauffage](Recette-anticipation-chauffage)
 - [Vacances : maison en veille](Recette-vacances-veille)
 - [Jour travaillé ou congé](Recette-jour-travaille)
 - [Vacances scolaires](Recette-vacances-scolaires)
@@ -48,6 +52,7 @@
 - [Jour férié : capteur](Recette-capteur-jour-ferie)
 - [Garde alternée](Recette-garde-alternee)
 - [Heures de pointe](Recette-heures-de-pointe)
+- [Planning publié (IHP)](Recette-planning-publie)
 
 **Annexes**
 - [Atlas des écrans](Atlas-des-ecrans)

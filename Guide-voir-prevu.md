@@ -2,7 +2,7 @@ Français
 
 # Voir ce qui est prévu
 
-Testée avec la version 0.30.0. <!-- VERSION : numéro à confirmer à la publication -->
+Testée avec la version 0.31.0. <!-- VERSION : numéro à confirmer à la publication -->
 
 **À quoi ça sert :** savoir, d’un coup d’œil, ce que fait chaque appareil maintenant et ce qui vient ensuite.
 
@@ -24,7 +24,7 @@ Chaque appareil a sa ligne. Pour un programme qui a un seul appareil, la ligne p
    ([Pause, saut et suspension](Guide-pause-saut)) et le bouton **Modifier** (un calendrier avec un
    crayon) ouvre les horaires.
 
-<!-- CAPTURE: guide-carte-ligne | La carte : une ligne d’appareil avec « Ensuite : … », la barre du jour, l’interrupteur et le bouton Modifier | démo : programme « Chauffage du salon » avec deux horaires, aujourd’hui au milieu de la journée -->
+![La carte d’un programme : la ligne Ensuite, l’interrupteur, le bouton Modifier et la barre du jour.](images/guide/s02-one-program.png)
 
 ## Voir toute la semaine
 

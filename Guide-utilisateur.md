@@ -2,7 +2,7 @@ Français
 
 # Guide : je veux…
 
-Testée avec la version 0.30.0. <!-- VERSION : numéro à confirmer à la publication -->
+Testée avec la version 0.31.0. <!-- VERSION : numéro à confirmer à la publication -->
 
 Un **programme** réunit des appareils et leurs horaires. Un **réglage** donne un nom à ce que les appareils
 doivent faire (par exemple **Confort = 20 °C**). Un **horaire** dit quand utiliser ce réglage.
@@ -18,6 +18,8 @@ Choisissez ce que vous voulez faire. Chaque page se lit seule, en quelques étap
 | Fermer le volet au coucher du soleil | [Suivre le soleil](Guide-soleil) |
 | Des horaires différents selon Maison, Absent, Vacances… | [Des horaires selon le mode](Guide-modes) |
 | D’autres horaires les jours fériés | [Les jours fériés](Guide-jour-ferie) |
+| Ne faire partir un horaire que si une condition est vraie (pluie, froid, télétravail) | [Les conditions](Guide-conditions) |
+| Voir, copier ou changer un programme en texte, comme une automatisation | [Modifier en YAML](Guide-modifier-yaml) |
 | Mettre en pause, sauter un changement, tout suspendre | [Pause, saut et suspension](Guide-pause-saut) |
 | Changer ce que montre la carte, l’ordre de la liste, l’heure | [Changer la présentation](Guide-presentation) |
 | Comprendre ce qui s’est passé | [Comprendre ce qui s’est passé](Guide-comprendre) |
