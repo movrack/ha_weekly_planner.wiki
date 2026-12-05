@@ -55,6 +55,7 @@
 - [Planning publié (IHP)](Recette-planning-publie)
 
 **Annexes**
+- [Dépannage](Depannage)
 - [Atlas des écrans](Atlas-des-ecrans)
 - [Messages et réparations](Annexe-messages)
 - [Compatibilité par type d’appareil](Annexe-compatibilite)
