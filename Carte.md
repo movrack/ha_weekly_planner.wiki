@@ -90,7 +90,7 @@ Quand rien n’est prévu, la liste dit **Rien de prévu aujourd’hui** et rapp
 programme en pause : **En pause : les horaires ne sont pas appliqués.** Cet affichage se lit ; pour changer un
 horaire, toucher **Modifier**.
 
-![La vue Horaires du jour : un horaire terminé, un horaire marqué Maintenant et un horaire à venir.](images/guide/s52-times.png)
+![La vue Horaires du jour : un horaire terminé, un horaire marqué Maintenant et un horaire à venir.](images/guide/s50-times.png)
 
 ### Liste compacte
 
@@ -113,7 +113,7 @@ Un jour à la fois pour toute la carte : chaque appareil a sa barre, tous les pr
 - Le bouton **Modifier**, en haut, ouvre la fenêtre des horaires ; avec plusieurs programmes, la question
   **Que voulez-vous modifier ?** demande lequel.
 
-![Le Comparateur le mercredi : la rangée de puces et une barre pour chacun des trois volets.](images/guide/s54-compare.png)
+![Le Comparateur le mercredi : la rangée de puces et une barre pour chacun des trois volets.](images/guide/s52-compare.png)
 
 ### L’option « Afficher les horaires »
 

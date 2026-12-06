@@ -26,7 +26,7 @@ Exemple : le volet du salon reste ouvert samedi, pour une fête.
    - ou **Jusqu’à ce que je la reprenne** : les horaires restent arrêtés jusqu’à ce que vous les remettiez en marche.
 3. Toucher **Confirmer**.
 
-![La fenêtre Pause : Pour une durée et 1 jour choisis, avec le bouton Confirmer.](images/guide/s46-pause-dialog.png)
+![La fenêtre Pause : Pour une durée et 1 jour choisis, avec le bouton Confirmer.](images/guide/s44-pause-dialog.png)
 
 Le programme affiche alors un badge **En pause jusqu’au** suivi de la date et de l’heure de reprise, ou **En pause
 (sans date de reprise)**. Il reprend tout seul à la fin d’une pause de durée choisie.

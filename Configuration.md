@@ -104,7 +104,7 @@ fenêtre des horaires, **Options du graphique**, et sont enregistrées pour le p
 l’état aux appareils** ([Après une panne](Guide-apres-panne)), avec en tête le lien vers le panneau
 **Weekly Planner**. Cet écran est réservé aux administrateurs de Home Assistant. **Réglages** contient :
 
-![La fenêtre Réglages de l’intégration : les quatre premiers réglages et la section Mode et jour férié.](images/guide/s35-integration-options.png)
+![La fenêtre Réglages de l’intégration : les quatre premiers réglages et la section Mode et jour férié.](images/guide/s33-integration-options.png)
 
 | Réglage | Défaut | Ce que ça fait |
 |---|---|---|
